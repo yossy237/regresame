@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="mb-4">Reportes del Sistema</h2>
+
+<div class="row">
+
+    <div class="col-md-4">
+        <div class="card p-4 text-center shadow-sm">
+            <h4>Total de objetos</h4>
+            <p class="display-6">{{ total }}</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-4 text-center shadow-sm">
+            <h4>Entregados</h4>
+            <p class="display-6 text-success">{{ entregados }}</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-4 text-center shadow-sm">
+            <h4>Encontrados</h4>
+            <p class="display-6 text-primary">{{ encontrados }}</p>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

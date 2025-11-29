@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="mb-4">Registrar Objeto Encontrado</h2>
+
+<form method="POST" class="card p-4 shadow-sm">
+
+    <div class="mb-3">
+        <label class="form-label">Nombre del objeto:</label>
+        <input type="text" name="name" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Descripción:</label>
+        <textarea name="description" class="form-control" placeholder="Color, marca, detalles..."></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Lugar donde se encontró:</label>
+        <input type="text" name="location" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Fecha en que se encontró:</label>
+        <input type="date" name="date_found" class="form-control" required>
+    </div>
+
+    <button type="submit" class="btn btn-success">Registrar</button>
+</form>
+
+{% endblock %}

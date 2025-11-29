@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="mb-4">Objetos Encontrados</h2>
+
+<!-- BUSCADOR -->
+<form method="GET" class="mb-4" style="max-width: 400px;">
+    <div class="input-group">
+        <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Buscar por nombre, descripción o lugar...">
+        <button class="btn btn-primary">Buscar</button>
+    </div>
+</form>
+
+<!-- TABLA DE OBJETOS -->
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Lugar</th>
+            <th>Fecha</th>
+            <th>Estado</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for obj in objects %}
+        <tr>
+            <td>{{ obj.name }}</td>
+            <td>{{ obj.description }}</td>
+            <td>{{ obj.location }}</td>
+            <td>{{ obj.date_found }}</td>
+            <td>{{ obj.status }}</td>
+
+            <td>
+                {% if obj.status != "entregado" %}
+                <form method="POST" action="{{ url_for('deliver_object', obj_id=obj.id) }}">
+                    <input type="text" name="owner_name" placeholder="Nombre del dueño" class="form-control mb-2" required>
+                    <button class="btn btn-success btn-sm">Marcar entregado</button>
+                </form>
+                {% else %}
+                <span class="text-success fw-bold">✔ Entregado</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
