@@ -3,29 +3,71 @@
 {% block content %}
 <h2 class="mb-4">Reportes del Sistema</h2>
 
-<div class="row">
-
-    <div class="col-md-4">
+<div class="row mb-5">
+    <div class="col-md-3">
         <div class="card p-4 text-center shadow-sm">
             <h4>Total de objetos</h4>
             <p class="display-6">{{ total }}</p>
         </div>
     </div>
 
-    <div class="col-md-4">
+    <div class="col-md-3">
         <div class="card p-4 text-center shadow-sm">
             <h4>Entregados</h4>
             <p class="display-6 text-success">{{ entregados }}</p>
         </div>
     </div>
 
-    <div class="col-md-4">
+    <div class="col-md-3">
         <div class="card p-4 text-center shadow-sm">
             <h4>Encontrados</h4>
             <p class="display-6 text-primary">{{ encontrados }}</p>
         </div>
     </div>
 
+    <div class="col-md-3">
+        <div class="card p-4 text-center shadow-sm">
+            <h4>Más de 1 año (Pendientes)</h4>
+            <p class="display-6 {% if antiguos_count > 0 %}text-danger{% else %}text-secondary{% endif %}">
+                {{ antiguos_count }}
+            </p>
+        </div>
+    </div>
+
 </div>
+
+{% if objetos_antiguos %}
+<h3 class="mt-5 text-danger">⚠️ Revisión Individual: Objetos con más de 1 año sin entregar</h3>
+<p>Utiliza el botón de acción para eliminar cada objeto de forma manual.</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Fecha de Registro</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for obj in objetos_antiguos %}
+        <tr>
+            <td>{{ obj.name }}</td> 
+            <td>{{ obj.date_found }}</td>
+            <td>
+                <form method="POST" action="{{ url_for('delete_object', obj_id=obj.id) }}" 
+                      onsubmit="return confirm('¿Estás seguro de que quieres eliminar este objeto ({{ obj.name }})?');"
+                      class="d-inline">
+                    <button class="btn btn-danger btn-sm">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-success mt-5">
+    🎉 ¡No hay objetos pendientes con más de un año de antigüedad!
+</div>
+{% endif %}
 
 {% endblock %}
